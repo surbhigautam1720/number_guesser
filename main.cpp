@@ -1,4 +1,5 @@
 #include <iostream>
+#include <ostream>
 #include <random>
 
 int main() {
@@ -16,6 +17,11 @@ int main() {
         } else if (guess < target) {
             std::cout << "Choose a larger number !!" << std::endl;
             i++;
+
+        }
+        if (i==7) {
+          std::cout<<"you loose"<<std::endl;
+          break;
         }
     }
 }
