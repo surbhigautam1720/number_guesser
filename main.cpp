@@ -1,12 +1,15 @@
+#include <cstdlib>
 #include <iostream>
 #include <ostream>
-#include <random>
+
+#define MAX_ROUNDS 7
 
 int main() {
-    int target = 50;
-    int guess  = 0;
-    int i      = 0;
-    while (i <= 7) {
+    int  target = rand() % 101;
+    int  guess  = 0;
+    int  i      = 0;
+    bool IS_WON = false;
+    while (i < MAX_ROUNDS && IS_WON == false) {
         std::cin >> guess;
         if (guess == target) {
             std::cout << "You won!!" << std::endl;
@@ -17,11 +20,10 @@ int main() {
         } else if (guess < target) {
             std::cout << "Choose a larger number !!" << std::endl;
             i++;
-
         }
-        if (i==7) {
-          std::cout<<"you loose"<<std::endl;
-          break;
+        if (i == 7) {
+            std::cout << "you loose" << std::endl;
+            break;
         }
     }
 }
